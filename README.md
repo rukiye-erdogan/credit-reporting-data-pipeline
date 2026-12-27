@@ -1,5 +1,7 @@
 # Credit Reporting & Financial Data Quality Pipeline
 
+[![Credit Reporting Pipeline CI](https://github.com/rukiye-erdogan/credit-reporting-data-pipeline/actions/workflows/pipeline-ci.yml/badge.svg?branch=main)](https://github.com/rukiye-erdogan/credit-reporting-data-pipeline/actions/workflows/pipeline-ci.yml)
+
 ![Credit Reporting Cover](assets/Credit_Reporting_Cover.png)
 
 
