@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_customer_snapshots
+    description: One customer snapshot per source dataset.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: credit_limit_twd
+        data_tests:
+          - not_null
+
+      - name: default_payment_next_month
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: fct_monthly_statements
+    description: Six historical monthly observations per customer.
+    columns:
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: observation_month
+        data_tests:
+          - not_null
+
+      - name: bill_amount_twd
+        data_tests:
+          - not_null
+
+      - name: payment_amount_twd
+        data_tests:
+          - not_null

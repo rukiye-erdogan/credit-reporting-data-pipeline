@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: rpt_portfolio_summary
+    description: >
+      Historical portfolio-level metrics aggregated
+      by source dataset.
+
+    columns:
+      - name: total_customers
+        description: Number of customer snapshots.
+
+      - name: total_credit_limit_twd
+        description: Sum of historical credit limits in TWD.
+
+      - name: avg_credit_limit_twd
+        description: Mean historical credit limit in TWD.
+
+      - name: observed_defaults
+        description: Number of observed next-month defaults.
+
+      - name: observed_default_rate_pct
+        description: Historical next-month default percentage.
+
+  - name: rpt_monthly_credit_metrics
+    description: >
+      Monthly descriptive financial and payment
+      performance metrics.
+
+    columns:
+      - name: observation_month
+        description: Historical observation month.
+
+      - name: total_bill_amount_twd
+        description: Sum of reported bill amounts in TWD.
+
+      - name: total_payment_amount_twd
+        description: Sum of reported payment amounts in TWD.
+
+      - name: delayed_payment_rate_pct
+        description: Percentage of records with positive payment status codes.
+
+      - name: negative_bill_records
+        description: Number of negative bill amount observations.

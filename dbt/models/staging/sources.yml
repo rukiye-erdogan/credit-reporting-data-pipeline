@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Historical UCI credit card client dataset.
+    tables:
+      - name: credit_card_clients
+        columns:
+          - name: customer_id
+            data_tests:
+              - not_null
+
+          - name: source_sha256
+            data_tests:
+              - not_null

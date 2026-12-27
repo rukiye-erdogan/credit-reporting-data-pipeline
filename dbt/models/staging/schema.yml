@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: stg_credit_card_clients
+    description: >
+      Standardized financial source records.
+      Demographic fields are excluded from downstream
+      financial reporting models.

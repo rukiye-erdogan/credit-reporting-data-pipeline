@@ -1,0 +1,130 @@
+name: Credit Reporting Pipeline CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline-validation:
+    name: Financial Data Pipeline Validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configure Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13.9'
+
+      - name: Install Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+
+      - name: Install dbt dependencies
+        run: |
+          python -m venv dbt/.venv
+          dbt/.venv/bin/python -m pip install -r dbt/requirements.txt
+          dbt/.venv/bin/python -m pip check
+
+      - name: Configure isolated database environment
+        run: |
+          umask 077
+
+          python <<'PY'
+          import secrets
+          from pathlib import Path
+
+          password = secrets.token_hex(32)
+
+          print(f"::add-mask::{password}")
+
+          Path(".env").write_text(
+              "POSTGRES_DB=credit_reporting\n"
+              "POSTGRES_USER=credit_app\n"
+              f"POSTGRES_PASSWORD={password}\n",
+              encoding="utf-8"
+          )
+          PY
+
+          cp dbt/profiles.example.yml dbt/profiles.yml
+
+      - name: Download and verify official UCI dataset
+        run: |
+          .venv/bin/python automation/fetch_dataset.py
+
+      - name: Validate source code
+        run: |
+          bash -n automation/run_pipeline.sh
+
+          .venv/bin/python -m compileall -q \
+            src automation tests dashboards/app.py
+
+      - name: Validate clean database ingestion
+        run: |
+          bash automation/run_pipeline.sh
+
+          RUN_DIR=$(ls -td logs/run_* | head -n 1)
+
+          grep -Fxq "Inserted records: 30000" \
+            "$RUN_DIR/06_data_ingestion.log"
+
+          grep -Fxq "status=SUCCESS" \
+            "$RUN_DIR/run_summary.txt"
+
+          echo "PASS: Clean database ingestion verified."
+
+      - name: Validate repeat execution and idempotency
+        run: |
+          bash automation/run_pipeline.sh
+
+          RUN_DIR=$(ls -td logs/run_* | head -n 1)
+
+          grep -Fxq "Inserted records: 0" \
+            "$RUN_DIR/06_data_ingestion.log"
+
+          grep -Fxq "Database records for source: 30000" \
+            "$RUN_DIR/06_data_ingestion.log"
+
+          grep -Fxq "status=SUCCESS" \
+            "$RUN_DIR/run_summary.txt"
+
+          echo "PASS: Idempotent ingestion verified."
+
+      - name: Publish pipeline execution summary
+        if: always()
+        run: |
+          {
+            echo "## Credit Reporting Pipeline"
+            echo ""
+
+            for report in logs/run_*/run_summary.txt; do
+              if [ -f "$report" ]; then
+                echo '```text'
+                cat "$report"
+                echo '```'
+                echo ""
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Stop temporary database
+        if: always()
+        run: |
+          if [ -f compose.yaml ] && [ -f .env ]; then
+            docker compose down
+          fi
