@@ -196,7 +196,34 @@ The Streamlit dashboard provides:
 - Recorded reconciliation results.
 - Aggregated financial data export.
 
-Dashboard reporting uses modeled PostgreSQL data.
+### Dashboard Deployment Architecture
+
+The dashboard supports two operating modes using a shared
+Streamlit application and consistent financial reporting logic.
+
+| Mode | Data Source | Environment |
+|---|---|---|
+| Local Database Mode | PostgreSQL and dbt reporting models | Local development |
+| Public Demo Mode | Validated aggregated JSON snapshot | Streamlit Community Cloud |
+
+The public demo preserves interactive financial analytics,
+reporting filters, data quality indicators, and CSV exports
+without requiring external database infrastructure.
+
+The snapshot contains aggregated historical research data only.
+Individual customer records, database credentials, and local
+execution logs are not included.
+
+Recorded reconciliation results are explicitly distinguished
+from live database validation.
+
+The snapshot can be regenerated using:
+
+    .venv/bin/python automation/export_dashboard_snapshot.py
+
+This architecture separates financial data processing from
+public dashboard delivery while preserving reproducibility
+and minimizing deployment costs.
 
 
 ## Portfolio Screenshots

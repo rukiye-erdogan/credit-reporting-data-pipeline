@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 
 import pandas as pd
 import psycopg
@@ -10,6 +11,21 @@ from dotenv import dotenv_values
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = dotenv_values(ROOT / ".env")
+
+DATA_MODE = os.getenv(
+    "CREDIT_REPORTING_DATA_MODE",
+    "database" if (ROOT / ".env").is_file()
+    else "snapshot"
+).strip().lower()
+
+SNAPSHOT_PATH = (
+    ROOT / "dashboards/demo_data/snapshot.json"
+)
+
+if DATA_MODE not in {"database", "snapshot"}:
+    raise ValueError("Unsupported dashboard data mode.")
+
+IS_DEMO = DATA_MODE == "snapshot"
 
 NAVY = "#0B1626"
 PETROL = "#458F99"
@@ -78,13 +94,39 @@ def load_data():
     return portfolio, monthly, quality
 
 
-try:
-    portfolio, monthly, quality = load_data()
-except Exception:
-    st.error(
-        "Database connection failed. "
-        "Please verify Docker, PostgreSQL and the dbt models."
+def load_snapshot():
+    snapshot = json.loads(
+        SNAPSHOT_PATH.read_text(encoding="utf-8")
     )
+
+    if snapshot["schema_version"] != 1:
+        raise ValueError("Unsupported snapshot schema.")
+
+    if snapshot["data_mode"] != "historical_snapshot":
+        raise ValueError("Invalid snapshot data mode.")
+
+    portfolio = pd.DataFrame(snapshot["portfolio"])
+    monthly = pd.DataFrame(snapshot["monthly"])
+    quality = pd.DataFrame(snapshot["quality"])
+
+    return portfolio, monthly, quality, snapshot
+
+
+snapshot = None
+
+try:
+    if IS_DEMO:
+        portfolio, monthly, quality, snapshot = load_snapshot()
+    else:
+        portfolio, monthly, quality = load_data()
+except Exception:
+    if IS_DEMO:
+        st.error("Historical dashboard snapshot could not be loaded.")
+    else:
+        st.error(
+            "Database connection failed. "
+            "Please verify Docker, PostgreSQL and the dbt models."
+        )
     st.stop()
 
 if (
@@ -120,6 +162,18 @@ st.caption(
     "Portfolio Analytics | PostgreSQL & dbt Core | "
     "Historical UCI research data, Taiwan, 2005"
 )
+
+if IS_DEMO:
+    st.info(
+        "Public Demo | Historical Snapshot | "
+        "Aggregated data exported from PostgreSQL and dbt. "
+        "No live database connection."
+    )
+    st.caption(
+        "Snapshot exported (UTC): " + snapshot["exported_at"]
+    )
+else:
+    st.caption("Local Database Mode | PostgreSQL connected")
 
 metrics = st.columns(4)
 
@@ -273,7 +327,15 @@ with overview:
 
 
 with dq:
-    st.subheader("Live Data Quality Checks")
+    st.subheader(
+        "Snapshot Data Quality Checks"
+        if IS_DEMO else "Live Data Quality Checks"
+    )
+
+    if IS_DEMO:
+        st.caption(
+            "Checks evaluated using exported aggregate counts."
+        )
 
     checks = {
         "Monthly Record Count": bool(
@@ -308,7 +370,11 @@ with dq:
     report_path = ROOT / "logs/reconciliation_report.json"
 
     try:
-        report = json.loads(report_path.read_text())
+        report = (
+            snapshot["reconciliation"]
+            if IS_DEMO
+            else json.loads(report_path.read_text())
+        )
 
         if report.get("source_sha256") == source_hash:
             st.metric(

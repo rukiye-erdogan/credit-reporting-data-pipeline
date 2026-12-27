@@ -24,3 +24,6 @@ logs/
 # dbt
 dbt_packages/
 target/
+
+# Streamlit credentials
+.streamlit/secrets.toml

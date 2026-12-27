@@ -1,0 +1,96 @@
+{
+    "schema_version": 1,
+    "data_mode": "historical_snapshot",
+    "exported_at": "2026-12-27T05:48:57.474411+00:00",
+    "portfolio": [
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "total_customers": 30000,
+            "total_credit_limit_twd": "5024529680",
+            "avg_credit_limit_twd": "167484.32",
+            "observed_defaults": 6636,
+            "observed_default_rate_pct": "22.12"
+        }
+    ],
+    "monthly": [
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-04-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1166152812",
+            "total_payment_amount_twd": "156465077",
+            "delayed_payment_records": 3079,
+            "delayed_payment_rate_pct": "10.26",
+            "negative_bill_records": 688
+        },
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-05-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1209342029",
+            "total_payment_amount_twd": "143981629",
+            "delayed_payment_records": 2968,
+            "delayed_payment_rate_pct": "9.89",
+            "negative_bill_records": 655
+        },
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-06-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1297888469",
+            "total_payment_amount_twd": "144782306",
+            "delayed_payment_records": 3510,
+            "delayed_payment_rate_pct": "11.70",
+            "negative_bill_records": 675
+        },
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-07-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1410394644",
+            "total_payment_amount_twd": "156770445",
+            "delayed_payment_records": 4213,
+            "delayed_payment_rate_pct": "14.04",
+            "negative_bill_records": 655
+        },
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-08-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1475372255",
+            "total_payment_amount_twd": "177634905",
+            "delayed_payment_records": 4438,
+            "delayed_payment_rate_pct": "14.79",
+            "negative_bill_records": 669
+        },
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "observation_month": "2005-09-01",
+            "total_records": 30000,
+            "total_bill_amount_twd": "1536699927",
+            "total_payment_amount_twd": "169907415",
+            "delayed_payment_records": 6818,
+            "delayed_payment_rate_pct": "22.73",
+            "negative_bill_records": 590
+        }
+    ],
+    "quality": [
+        {
+            "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+            "total_records": 180000,
+            "unique_records": 180000,
+            "negative_payments": 0,
+            "negative_bills": 3932
+        }
+    ],
+    "reconciliation": {
+        "source_records": 30000,
+        "target_records": 30000,
+        "compared_columns": 25,
+        "compared_values": 750000,
+        "status": "PASS",
+        "source_sha256": "30c6be3abd8dcfd3e6096c828bad8c2f011238620f5369220bd60cfc82700933",
+        "audit_status": "PASS",
+        "reconciled_at": "2026-12-27T04:39:02.000318+00:00"
+    }
+}
