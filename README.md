@@ -2,6 +2,8 @@
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://credit-reporting-data-pipeline.streamlit.app)
 
+[![dbt Docs](https://img.shields.io/badge/dbt-Interactive_Documentation-FF694B?logo=dbt&logoColor=white)](https://rukiye-erdogan.github.io/credit-reporting-data-pipeline/)
+
 [![Credit Reporting Pipeline CI](https://github.com/rukiye-erdogan/credit-reporting-data-pipeline/actions/workflows/pipeline-ci.yml/badge.svg?branch=main)](https://github.com/rukiye-erdogan/credit-reporting-data-pipeline/actions/workflows/pipeline-ci.yml)
 
 ![Credit Reporting Cover](assets/Credit_Reporting_Cover.png)
@@ -342,7 +344,11 @@ dashboards/.venv/bin/python -m streamlit run \
   --server.port 8503
 ```
 
-Open: http://127.0.0.1:8503
+Local access (requires a running local server): `http://127.0.0.1:8503`
+
+**Public dashboard:** [Open Streamlit Dashboard](https://credit-reporting-data-pipeline.streamlit.app)
+
+Note: The public demo may need to wake up after inactivity.
 
 ### Explore dbt Documentation
 
@@ -354,7 +360,9 @@ After a successful pipeline execution:
   --directory dbt/target
 ```
 
-Open: http://127.0.0.1:8081
+Local access (requires a running local server): `http://127.0.0.1:8081`
+
+**Public documentation:** [Explore Interactive dbt Documentation](https://rukiye-erdogan.github.io/credit-reporting-data-pipeline/)
 
 ## Data Source and Attribution
 
